@@ -1,0 +1,30 @@
+model_repository: model_repository
+run_config_search_disable: true
+profile_models:
+  image_stats:
+    parameters:
+      batch_sizes: [1]
+      concurrency: [1, 2, 4, 8, 16]
+    model_config_parameters:
+      max_batch_size: [1, 4, 8, 16]
+      dynamic_batching:
+        max_queue_delay_microseconds: [0, 1000, 2000]
+      instance_group:
+        - kind: KIND_CPU
+          count: [1, 2, 4]
+
+triton_launch_mode: docker
+triton_docker_image: deep-cv-inference:latest
+triton_docker_shm_size: 1G
+triton_server_flags:
+  allow_metrics: true
+  allow_gpu_metrics: false
+
+perf_analyzer_flags:
+  shape:
+    - IMAGE:224,224,3
+  percentile: 95
+
+output_model_repository_path: artifacts/model_analyzer/output
+export_path: reports/model_analyzer
+checkpoint_directory: artifacts/model_analyzer/checkpoints

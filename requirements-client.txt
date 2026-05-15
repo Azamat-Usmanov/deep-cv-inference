@@ -1,0 +1,4 @@
+numpy==1.26.4
+tritonclient[grpc,http]==2.41.0
+grpcio==1.62.3
+protobuf==4.25.3
